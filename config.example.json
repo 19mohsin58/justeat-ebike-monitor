@@ -1,0 +1,27 @@
+{
+  "cities": [
+    "Pisa",
+    "Lucca",
+    "Livorno"
+  ],
+  "personal_info": {
+    "first_name": "YOUR_FIRST_NAME",
+    "last_name": "YOUR_LAST_NAME",
+    "email": "YOUR_EMAIL",
+    "phone_number": "YOUR_PHONE_NUMBER_WITHOUT_COUNTRY_PREFIX"
+  },
+  "notifications": {
+    "telegram": {
+      "enabled": true,
+      "bot_token": "YOUR_TELEGRAM_BOT_TOKEN",
+      "chat_id": "YOUR_TELEGRAM_CHAT_ID"
+    },
+    "whatsapp_callmebot": {
+      "enabled": false,
+      "phone": "YOUR_PHONE_NUMBER_WITH_COUNTRY_CODE",
+      "apikey": "YOUR_CALLMEBOT_API_KEY",
+      "call_enabled": false,
+      "call_phone": "YOUR_PHONE_NUMBER_WITH_COUNTRY_CODE"
+    }
+  }
+}

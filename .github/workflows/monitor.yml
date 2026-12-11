@@ -1,0 +1,63 @@
+name: Just Eat E-Bike Availability Monitor
+
+on:
+  workflow_dispatch:
+  schedule:
+    # GitHub Actions uses UTC. Runs approximately every 15 minutes.
+    # Scheduled runs can be delayed by GitHub during busy periods.
+    - cron: "*/15 * * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: justeat-ebike-monitor
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Install Chromium
+        run: python -m playwright install --with-deps chromium
+
+      - name: Create private config from GitHub Secret
+        env:
+          BOT_CONFIG_JSON: ${{ secrets.BOT_CONFIG_JSON }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          raw = os.environ.get("BOT_CONFIG_JSON", "")
+          if not raw:
+              raise SystemExit("Missing repository secret: BOT_CONFIG_JSON")
+
+          config = json.loads(raw)
+          if not isinstance(config.get("cities"), list) or not config["cities"]:
+              raise SystemExit("BOT_CONFIG_JSON must contain a non-empty cities list")
+
+          Path("config.json").write_text(
+              json.dumps(config, ensure_ascii=False, indent=2),
+              encoding="utf-8"
+          )
+          PY
+
+      - name: Run availability check
+        run: python bot.py

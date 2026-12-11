@@ -1,7 +1,21 @@
-
+# Private credentials and user data
 config.json
 .env
+*.pem
+*.key
+
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+.venv/
+venv/
+
+# Playwright browser profiles
 justeat_session_*/
-playwright-report/
+playwright/.cache/
+
+# Local editor / OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

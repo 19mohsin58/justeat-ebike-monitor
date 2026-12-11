@@ -1,0 +1,63 @@
+name: Just Eat Monitor Health Check
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Daily at 18:00 UTC. Change or remove this if you do not want a daily message.
+    - cron: "0 18 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Create private config from GitHub Secret
+        env:
+          BOT_CONFIG_JSON: ${{ secrets.BOT_CONFIG_JSON }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          raw = os.environ.get("BOT_CONFIG_JSON", "")
+          if not raw:
+              raise SystemExit("Missing repository secret: BOT_CONFIG_JSON")
+
+          config = json.loads(raw)
+          if not isinstance(config.get("cities"), list) or not config["cities"]:
+              raise SystemExit("BOT_CONFIG_JSON must contain a non-empty cities list")
+
+          Path("config.json").write_text(
+              json.dumps(config, ensure_ascii=False, indent=2),
+              encoding="utf-8"
+          )
+          PY
+
+      - name: Send health notification
+        run: |
+          python - <<'PY'
+          from bot import load_config, send_notification
+
+          config = load_config()
+          if not config:
+              raise SystemExit(1)
+
+          cities = ", ".join(config["cities"])
+          message = (
+              "Just Eat E-Bike Monitor health check\\n\\n"
+              "The daily health workflow ran successfully.\\n"
+              f"Configured cities: {cities}"
+          )
+          send_notification(message, config)
+          PY
