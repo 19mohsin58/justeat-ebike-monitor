@@ -1,27 +1,29 @@
 {
   "cities": [
     "Pisa",
-    "Lucca",
-    "Livorno"
+    "Livorno",
+    "Parma"
   ],
+  "check_interval_seconds": 30,
   "personal_info": {
-    "first_name": "YOUR_FIRST_NAME",
-    "last_name": "YOUR_LAST_NAME",
-    "email": "YOUR_EMAIL",
-    "phone_number": "YOUR_PHONE_NUMBER_WITHOUT_COUNTRY_PREFIX"
+    "first_name": "Rohet",
+    "last_name": "Kumar",
+    "email": "rohtkumr8@gmail.com",
+    "phone_country_code": "+39",
+    "phone_number": "3447913626"
   },
   "notifications": {
     "telegram": {
       "enabled": true,
-      "bot_token": "YOUR_TELEGRAM_BOT_TOKEN",
-      "chat_id": "YOUR_TELEGRAM_CHAT_ID"
+      "bot_token": "8945900771:AAEvEUn2GzBmdEKkCTLezMMfSGYCCK5WArI",
+      "chat_id": "6798507629"
     },
     "whatsapp_callmebot": {
-      "enabled": false,
-      "phone": "YOUR_PHONE_NUMBER_WITH_COUNTRY_CODE",
-      "apikey": "YOUR_CALLMEBOT_API_KEY",
-      "call_enabled": false,
-      "call_phone": "YOUR_PHONE_NUMBER_WITH_COUNTRY_CODE"
+      "enabled": true,
+      "phone": "+393445615805",
+      "apikey": "7232365",
+      "call_enabled": true,
+      "call_phone": "+923033529829"
     }
   }
 }
