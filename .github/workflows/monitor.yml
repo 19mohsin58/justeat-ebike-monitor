@@ -3,9 +3,9 @@ name: Just Eat E-Bike Availability Monitor
 on:
   workflow_dispatch:
   schedule:
-    # GitHub Actions uses UTC. Runs approximately every 15 minutes.
+    # GitHub Actions uses UTC. Runs approximately every 5 minutes.
     # Scheduled runs can be delayed by GitHub during busy periods.
-    - cron: "*/15 * * * *"
+    - cron: "*/5 * * * *"
 
 permissions:
   contents: read
