@@ -1,0 +1,49 @@
+
+name: Daily Bot Health Report
+
+on:
+  schedule:
+    - cron: "0 19 * * *"
+      timezone: "Europe/Rome"
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Create private configuration
+        env:
+          BOT_CONFIG_JSON: ${{ secrets.BOT_CONFIG_JSON }}
+        run: |
+          python -c "import os; open('config.json','w').write(os.environ['BOT_CONFIG_JSON'])"
+
+      - name: Send health report
+        run: |
+          python - <<'PY'
+          from bot import load_config, send_notification
+
+          config = load_config()
+
+          if config:
+              cities = ", ".join(config["cities"])
+              message = (
+                  "Just Eat E-Bike Monitor Health Report\n\n"
+                  "The daily health workflow executed successfully.\n"
+                  f"Configured cities: {cities}"
+              )
+              send_notification(message, config)
+          PY
